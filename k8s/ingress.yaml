@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  namespace: sistemasdist
+  labels:
+    app: productos-app
+spec:
+  # Ajustar si tu cluster usa otro IngressClass (por ejemplo, traefik en k3s)
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-service
+                port:
+                  number: 80

@@ -1,0 +1,14 @@
+{
+  "name": "productos-crud",
+  "version": "1.0.0",
+  "description": "Aplicación web CRUD de gestión de productos con Node.js, Express, PostgreSQL y Docker",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

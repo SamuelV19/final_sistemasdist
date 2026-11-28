@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Productos</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div>
+        <h1>Gestión de Productos</h1>
+        <p class="subtitle">Aplicación CRUD con Node.js, Express y PostgreSQL</p>
+      </div>
+      <div id="healthBadge" class="health-badge health-checking">
+        <span class="dot"></span>
+        <span id="healthText">Verificando servicio...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card form-card">
+      <div class="card-header">
+        <h2 id="formTitle">Nuevo producto</h2>
+      </div>
+
+      <form id="productForm" novalidate>
+        <input type="hidden" id="productId" />
+
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            maxlength="150"
+            placeholder="Ej. Teclado mecánico"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="categoria">Categoría *</label>
+          <input
+            type="text"
+            id="categoria"
+            name="categoria"
+            maxlength="100"
+            placeholder="Ej. Periféricos"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="precio">Precio ($) *</label>
+            <input
+              type="number"
+              id="precio"
+              name="precio"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cantidad">Cantidad *</label>
+            <input
+              type="number"
+              id="cantidad"
+              name="cantidad"
+              min="0"
+              step="1"
+              placeholder="0"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            rows="3"
+            placeholder="Descripción breve del producto..."
+          ></textarea>
+        </div>
+
+        <div id="formFeedback" class="feedback hidden" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            Crear producto
+          </button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">
+            Cancelar edición
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="card-header list-header">
+        <div>
+          <h2>Catálogo de productos</h2>
+          <span id="productCount" class="count-label">0 productos</span>
+        </div>
+        <div class="list-tools">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar por nombre o categoría..."
+            aria-label="Buscar productos"
+          />
+          <button type="button" id="refreshBtn" class="btn btn-secondary">
+            Recargar
+          </button>
+        </div>
+      </div>
+
+      <div id="listFeedback" class="feedback hidden" role="alert"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr>
+              <td colspan="6" class="empty-state">Cargando productos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalle del producto</h3>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Cerrar">&times;</button>
+      </div>
+      <dl class="detail-list">
+        <div>
+          <dt>ID</dt>
+          <dd id="detailId">-</dd>
+        </div>
+        <div>
+          <dt>Nombre</dt>
+          <dd id="detailNombre">-</dd>
+        </div>
+        <div>
+          <dt>Categoría</dt>
+          <dd id="detailCategoria">-</dd>
+        </div>
+        <div>
+          <dt>Precio</dt>
+          <dd id="detailPrecio">-</dd>
+        </div>
+        <div>
+          <dt>Cantidad</dt>
+          <dd id="detailCantidad">-</dd>
+        </div>
+        <div>
+          <dt>Descripción</dt>
+          <dd id="detailDescripcion">-</dd>
+        </div>
+        <div>
+          <dt>Última actualización</dt>
+          <dd id="detailUpdatedAt">-</dd>
+        </div>
+      </dl>
+      <div class="modal-footer">
+        <button type="button" id="modalCloseFooterBtn" class="btn btn-secondary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
